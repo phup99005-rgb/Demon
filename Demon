@@ -1,0 +1,63 @@
+--// This file was created by XHider https://discord.com/invite/E2N7w35zkt
+
+local player = game.Players.LocalPlayer
+local gui = Instance.new("ScreenGui")
+local frame = Instance.new("Frame")
+local title = Instance.new("TextLabel")
+local function createButton(text, yPos, callback)
+    local btn = Instance.new("TextButton")
+    btn.Size = UDim2.new(1,-20,0,40)
+    btn.Position = UDim2.new(0,10,0,yPos)
+    btn.Text = text
+    btn.BackgroundColor3 = Color3.fromRGB(40,40,40)
+    btn.TextColor3 = Color3.new(1,1,1)
+    btn.Parent = frame
+    
+    btn.MouseButton1Click:Connect(callback)
+end
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "SimpleMenu"
+local playergui = Players.LocalPlayer:WaitForChild("PlayerGui")
+gui.Parent = playergui
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 250, 0, 300)
+frame.Position = UDim2.new(0.5, -125, 0.5, -150)
+frame.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+frame.Parent = gui
+frame.Active = true
+frame.Draggable = true
+local label = Instance.new("TextLabel")
+label.Size = UDim2.new(1, 0, 0, 40)
+label.Text = "My Menu"
+label.TextColor3 = Color3.new(1, 1, 1)
+label.BackgroundTransparency = 1
+label.Parent = frame
+local button = Instance.new("TextButton")
+button.Size = UDim2.new(1, -20, 0, 40)
+button.Position = UDim2.new(0, 10, 0, 60)
+button.Text = "Speed x2"
+button.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+button.TextColor3 = Color3.new(1, 1, 1)
+button.Parent = frame
+local onClick = button.MouseButton1Click:Connect(function()
+    Players.LocalPlayer.Character.Humanoid.WalkSpeed = 32
+end)
+button.Size = UDim2.new(1, -20, 0, 40)
+button.Position = UDim2.new(0, 10, 0, 110)
+button.Text = "Jump Boost"
+button.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+button.TextColor3 = Color3.new(1, 1, 1)
+button.Parent = frame
+local onClick = button.MouseButton1Click:Connect(function()
+    Players.LocalPlayer.Character.Humanoid.JumpPower = 100
+end)
+button.Size = UDim2.new(1, -20, 0, 40)
+button.Position = UDim2.new(0, 10, 0, 160)
+button.Text = "Reset Speed"
+button.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+button.TextColor3 = Color3.new(1, 1, 1)
+button.Parent = frame
+local onClick = button.MouseButton1Click:Connect(function()
+    Players.LocalPlayer.Character.Humanoid.WalkSpeed = 16
+end)
